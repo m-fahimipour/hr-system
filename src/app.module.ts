@@ -34,6 +34,7 @@ import { RefreshTokensModule } from '~/src/modules/refresh-tokens/refreshTokens.
           entities: [path.resolve(__dirname + '/**/entities/*.entity.{js,ts}')],
           timezone: 'Z',
           synchronize: Boolean(configService.get('DB_SYNC')) ?? false,
+          schema: configService.get('hr_system_stage') ?? '',
         };
       },
     }),
