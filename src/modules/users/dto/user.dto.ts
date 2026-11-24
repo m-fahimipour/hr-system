@@ -17,7 +17,7 @@ export const PasswordSchema = z
   });
 
 export const UserRoleSchema = z.enum(
-  ['HR_ADMIN', 'MANAGER', 'USER'],
+  ['HR_ADMIN', 'MANAGER', 'EMPLOYEE'],
   'نقش ارسال شده اشتباه است.',
 );
 

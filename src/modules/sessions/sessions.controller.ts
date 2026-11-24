@@ -8,11 +8,14 @@ import {
   Req,
 } from '@nestjs/common';
 import type { Request } from 'express';
+import { PermittedRoles } from '~/src/decorators/roles.decorator';
 import { SessionsService } from '~/src/modules/sessions/sessions.service';
 import type { TRevokedReason } from '~/src/modules/sessions/types/sessions.type';
+import { UserRoleSchema } from '~/src/modules/users/dto/user.dto';
 import { TUser } from '~/src/modules/users/types/user.type';
 
 @Controller('sessions')
+@PermittedRoles(UserRoleSchema.enum.HR_ADMIN, UserRoleSchema.enum.MANAGER)
 export class SessionsController {
   constructor(private readonly sessionsService: SessionsService) {}
   @Get('/')

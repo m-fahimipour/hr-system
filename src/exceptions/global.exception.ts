@@ -63,6 +63,6 @@ export class GlobalExceptionFilter implements ExceptionFilter {
       message,
       path: request.url,
       timestamp: new Date().toISOString(),
-    } as IExceptionResponse);
+    } satisfies IExceptionResponse);
   }
 }

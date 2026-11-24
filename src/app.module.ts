@@ -10,6 +10,7 @@ import { AuthModule } from '~/src/modules/auth/auth.module';
 import { AccessJwtGuard } from '~/src/modules/auth/guards/access-jwt.guard';
 import { SessionsModule } from '~/src/modules/sessions/sessions.module';
 import { RefreshTokensModule } from '~/src/modules/refresh-tokens/refreshTokens.module';
+import { RolesGuard } from '~/src/guards/roles.guard';
 
 @Module({
   imports: [
@@ -27,14 +28,14 @@ import { RefreshTokensModule } from '~/src/modules/refresh-tokens/refreshTokens.
         return {
           type: 'postgres',
           host: configService.get('DB_HOST') ?? 'localhost',
-          port: Number(configService.get('DB_PORT')) ?? 5432,
+          port: Number(configService.get('DB_PORT') ?? 5432),
           username: configService.get('DB_USERNAME') ?? 'root',
           password: configService.get('DB_PASSWORD') ?? '',
           database: configService.get('DB_NAME') ?? 'hr',
           entities: [path.resolve(__dirname + '/**/entities/*.entity.{js,ts}')],
           timezone: 'Z',
-          synchronize: Boolean(configService.get('DB_SYNC')) ?? false,
-          schema: configService.get('hr_system_stage') ?? '',
+          synchronize: Boolean(configService.get('DB_SYNC') ?? false),
+          schema: configService.get('DB_SCHEMA') ?? 'public',
         };
       },
     }),
@@ -58,6 +59,10 @@ import { RefreshTokensModule } from '~/src/modules/refresh-tokens/refreshTokens.
     {
       provide: APP_GUARD,
       useClass: AccessJwtGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard,
     },
   ],
 })

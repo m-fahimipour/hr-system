@@ -4,7 +4,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
-import { Request } from 'express';
+import type { Request } from 'express';
 import {
   ExtractJwt,
   Strategy,
@@ -25,6 +25,7 @@ export class RefreshJWTStrategy extends PassportStrategy(
   ) {
     super({
       jwtFromRequest: ExtractJwt.fromExtractors([
+        // eslint-disable-next-line @typescript-eslint/unbound-method
         RefreshJWTStrategy.ExtractJWTFromCookie,
       ]),
       algorithms: [
@@ -49,12 +50,12 @@ export class RefreshJWTStrategy extends PassportStrategy(
   }
 
   private static ExtractJWTFromCookie(request: Request) {
-    const refreshToken = request.cookies?.['refreshToken'];
+    const refreshToken: unknown = request.cookies?.['refreshToken'];
 
     if (!refreshToken) {
       throw new ForbiddenException('Forbidden Access!');
     }
 
-    return refreshToken;
+    return typeof refreshToken === 'string' ? refreshToken : '';
   }
 }

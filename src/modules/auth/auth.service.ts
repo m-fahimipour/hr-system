@@ -1,5 +1,4 @@
 // @NestJS
-import { JwtService, JwtSignOptions } from '@nestjs/jwt';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { RegisterUserDto } from '~/src/modules/auth/dto/register.dto';
 import { UsersService } from '~/src/modules/users/users.service';
