@@ -23,7 +23,7 @@ export const UserRoleSchema = z.enum(
 
 export const UserSchema = z.object({
   id: z.string(),
-  name: z
+  fullname: z
     .string('نام باید رشته باشد')
     .min(3, {
       error: (issue) => `نام باید حداقل ${issue.minimum} کاراکتر داشته باشد.`,
@@ -34,13 +34,13 @@ export const UserSchema = z.object({
     .meta({
       example: 'Mostafa Fahimipour',
     }),
-  passwordHash: z.string(),
+  hashPassword: z.string(),
   password: PasswordSchema,
   email: z.email('فرمت ایمیل نادرست است.').meta({
     example: 'example@gmail.com',
     description: 'User Email Address',
   }),
-  mobile: z
+  phoneNumber: z
     .string('شماره تلفن همراه باید رشته باشد')
     .regex(/^09\d{9}$/, 'فرمت شماره تلفن همراه اشتباه است.')
     .meta({
@@ -56,8 +56,8 @@ export const UserSchema = z.object({
 
 export const CreateUserSchema = UserSchema.pick({
   email: true,
-  name: true,
-  mobile: true,
+  fullname: true,
+  phoneNumber: true,
   password: true,
 });
 
@@ -69,7 +69,7 @@ export class UserSerialize extends createZodDto(
     accessToken: z.string(),
     user: UserSchema.omit({
       password: true,
-      passwordHash: true,
+      hashPassword: true,
     }),
   }),
 ) {}
