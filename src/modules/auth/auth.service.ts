@@ -66,11 +66,11 @@ export class AuthService {
     });
   }
 
-  async login({ mobile, password }: LoginUserDto, request: Request) {
+  async login({ phoneNumber, password }: LoginUserDto, request: Request) {
     const jti = uuidV4();
 
-    const user = await this.usersService.findByMobile(mobile);
-    const matchPassword = await bcrypt.compare(password, user.passwordHash);
+    const user = await this.usersService.findByPhoneNumber(phoneNumber);
+    const matchPassword = await bcrypt.compare(password, user.hashPassword);
 
     if (!matchPassword) {
       throw new UnauthorizedException('مشخصات وارد شده اشتباه است!');

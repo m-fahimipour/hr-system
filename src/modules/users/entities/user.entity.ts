@@ -19,6 +19,7 @@ import * as bcrypt from 'bcryptjs';
 // @Types
 import type { TUserRole, TUser } from '~/src/modules/users/types/user.type';
 import { Session } from '~/src/modules/sessions/entities/sessions.entity';
+import { Company } from '~/src/modules/companies/entities/company.entity';
 
 @Entity()
 export class User implements TUser {
@@ -29,24 +30,24 @@ export class User implements TUser {
     type: 'varchar',
     length: 100,
   })
-  name: string;
+  fullname: string;
 
   @Column({
     unique: true,
     type: 'varchar',
-    length: 256,
+    length: 255,
   })
   email: string;
 
-  @Column({ unique: true, type: 'varchar', length: 256 })
-  mobile: string;
+  @Column({ unique: true, type: 'varchar', length: 255 })
+  phoneNumber: string;
 
   @Column({
     type: 'varchar',
-    length: 256,
+    length: 255,
     select: false,
   })
-  passwordHash: string;
+  hashPassword: string;
 
   // this is not column, it is used for generating passwordHash
   password?: string;
@@ -61,6 +62,9 @@ export class User implements TUser {
   @OneToMany(() => Session, (session) => session.user)
   sessions: Session[];
 
+  @OneToMany(() => Company, (company) => company.user)
+  companies: Company[];
+
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 
@@ -69,12 +73,12 @@ export class User implements TUser {
 
   @BeforeInsert()
   @BeforeUpdate()
-  async hashPassword() {
+  async setHashPassword() {
     if (!this.password) {
       return;
     }
 
-    this.passwordHash = await bcrypt.hash(this.password, 12);
+    this.hashPassword = await bcrypt.hash(this.password, 12);
 
     this.password = undefined;
   }
