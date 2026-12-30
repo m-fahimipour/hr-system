@@ -35,11 +35,11 @@ export class UsersService {
     return user;
   }
 
-  async findByMobile(mobile: string) {
+  async findByPhoneNumber(phoneNumber: string) {
     const user = await this.userRepository
       .createQueryBuilder('user')
-      .addSelect('user.passwordHash')
-      .where('user.mobile = :mobile', { mobile })
+      .addSelect('user.hashPassword')
+      .where('user.phoneNumber = :phoneNumber', { phoneNumber })
       .getOne();
 
     if (!user) {

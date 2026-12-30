@@ -11,6 +11,7 @@ import { AccessJwtGuard } from '~/src/modules/auth/guards/access-jwt.guard';
 import { SessionsModule } from '~/src/modules/sessions/sessions.module';
 import { RefreshTokensModule } from '~/src/modules/refresh-tokens/refreshTokens.module';
 import { RolesGuard } from '~/src/guards/roles.guard';
+import { CompaniesModule } from '~/src/modules/companies/companies.module';
 
 @Module({
   imports: [
@@ -30,7 +31,7 @@ import { RolesGuard } from '~/src/guards/roles.guard';
           host: configService.get('DB_HOST') ?? 'localhost',
           port: Number(configService.get('DB_PORT') ?? 5432),
           username: configService.get('DB_USERNAME') ?? 'root',
-          password: configService.get('DB_PASSWORD') ?? '',
+          password: configService.get('DB_PASSWORD') ?? 'CspianRom001',
           database: configService.get('DB_NAME') ?? 'hr',
           entities: [path.resolve(__dirname + '/**/entities/*.entity.{js,ts}')],
           timezone: 'Z',
@@ -45,6 +46,7 @@ import { RolesGuard } from '~/src/guards/roles.guard';
     UserModule,
     SessionsModule,
     RefreshTokensModule,
+    CompaniesModule,
   ],
   providers: [
     AppService,
